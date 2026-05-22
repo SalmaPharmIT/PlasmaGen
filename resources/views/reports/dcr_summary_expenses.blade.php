@@ -267,11 +267,28 @@ $(document).ready(function () {
         }
 
         // Expense column groups (still 5 per group)
+        // Expense column groups
         for (let i = 1; i <= maxExpenses; i++) {
-            header1.append(`<th colspan="5">Expense-${i}</th>`);
-            header2.append(
-                `<th>Description</th><th>Food</th><th>Conv</th><th>Total</th><th>Attachments</th>`
-            );
+
+            header1.append(`<th colspan="15">Expense-${i}</th>`);
+
+            header2.append(`
+                <th>Date</th>
+                <th>Description</th>
+                <th>Food</th>
+                <th>Convention</th>
+                <th>Tel/Fax</th>
+                <th>Lodging</th>
+                <th>Sundry</th>
+                <th>Labour Charge</th>
+                <th>Previous Expense Date</th>
+                <th>Previous Expense Amount</th>
+                <th>Next Expense Date</th>
+                <th>Next Expense Amount</th>
+                <th>Total Price</th>
+                <th>Remarks</th>
+                <th>Attachments</th>
+            `);
         }
 
         // Action column
@@ -556,38 +573,138 @@ $(document).ready(function () {
             });
         }
 
-        // EXPENSE COLUMNS
+       // EXPENSE COLUMNS
         for (let i = 0; i < maxExpenses; i++) {
+
+            // Date
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.date || "")
+            });
+
+            // Description
             columns.push({
                 data: null,
                 render: r => (r.expenses[i]?.description || "")
             });
+
+            // Food
             columns.push({
                 data: null,
                 render: r => (r.expenses[i]?.food || "")
             });
+
+            // Convention
             columns.push({
                 data: null,
                 render: r => (r.expenses[i]?.convention || "")
             });
+
+            // Tel Fax
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.tel_fax || "")
+            });
+
+            // Lodging
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.lodging || "")
+            });
+
+            // Sundry
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.sundry || "")
+            });
+
+            // Labour Charge
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.labour_charge || "")
+            });
+
+            // Previous Expense Date
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.prev_expense_date || "")
+            });
+
+            // Previous Expense Amount
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.prev_expense_amount || "")
+            });
+
+            // Next Expense Date
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.next_expense_date || "")
+            });
+
+            // Next Expense Amount
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.next_expense_amount || "")
+            });
+
+            // Total Price
             columns.push({
                 data: null,
                 render: r => (r.expenses[i]?.total_price || "")
             });
+
+            // Remarks
+            columns.push({
+                data: null,
+                render: r => (r.expenses[i]?.remarks || "")
+            });
+
+            // Attachments
             columns.push({
                 data: null,
                 render: r => {
+
                     const docs = r.expenses[i]?.documents || [];
+
                     if (!docs.length) return "";
+
                     return docs.map(d => {
-                        const url = baseImageUrl + d.attachments;
+
+                        const file = d.attachments || '';
+                        const url  = baseImageUrl + file;
+
+                        const ext = file.split('.').pop().toLowerCase();
+
+                        // IMAGE
+                        if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+                            return `
+                                <a href="${url}" target="_blank">
+                                    <img src="${url}"
+                                        style="width:35px;height:35px;border-radius:4px;object-fit:cover;margin-right:4px;">
+                                </a>
+                            `;
+                        }
+
+                        // PDF
+                        if (ext === 'pdf') {
+                            return `
+                                <a href="${url}" target="_blank"
+                                class="btn btn-sm btn-danger me-1 mb-1">
+                                PDF
+                                </a>
+                            `;
+                        }
+
+                        // OTHER FILES
                         return `
-                            <a href="${url}" target="_blank">
-                              <img src="${url}"
-                                   style="width:30px;height:30px;border-radius:4px;">
+                            <a href="${url}" target="_blank"
+                            class="btn btn-sm btn-secondary me-1 mb-1">
+                            File
                             </a>
                         `;
-                    }).join(" ");
+
+                    }).join("");
                 }
             });
         }
@@ -723,16 +840,53 @@ $(document).ready(function () {
 
         (row.expenses || []).forEach((e, i) => {
             win.document.write(`<h3>Expense-${i + 1}</h3>`);
+
+            win.document.write(`<p><b>Date:</b> ${e.date || ''}</p>`);
             win.document.write(`<p><b>Description:</b> ${e.description || ''}</p>`);
             win.document.write(`<p><b>Food:</b> ${e.food || ''}</p>`);
-            win.document.write(`<p><b>Conveyance:</b> ${e.convention || ''}</p>`);
+            win.document.write(`<p><b>Convention:</b> ${e.convention || ''}</p>`);
+            win.document.write(`<p><b>Tel/Fax:</b> ${e.tel_fax || ''}</p>`);
+            win.document.write(`<p><b>Lodging:</b> ${e.lodging || ''}</p>`);
+            win.document.write(`<p><b>Sundry:</b> ${e.sundry || ''}</p>`);
+            win.document.write(`<p><b>Labour Charge:</b> ${e.labour_charge || ''}</p>`);
+
+            win.document.write(`<p><b>Previous Expense Date:</b> ${e.prev_expense_date || ''}</p>`);
+            win.document.write(`<p><b>Previous Expense Amount:</b> ${e.prev_expense_amount || ''}</p>`);
+
+            win.document.write(`<p><b>Next Expense Date:</b> ${e.next_expense_date || ''}</p>`);
+            win.document.write(`<p><b>Next Expense Amount:</b> ${e.next_expense_amount || ''}</p>`);
+
             win.document.write(`<p><b>Total:</b> ${e.total_price || ''}</p>`);
+            win.document.write(`<p><b>Remarks:</b> ${e.remarks || ''}</p>`);
 
             if (e.documents && e.documents.length) {
+
                 win.document.write(`<h4>Attachments:</h4>`);
+
                 e.documents.forEach(d => {
-                    const url = baseImageUrl + d.attachments;
-                    win.document.write(`<img src="${url}" style="width:250px;margin:10px 0;"><br>`);
+
+                    const file = d.attachments || '';
+                    const url  = baseImageUrl + file;
+
+                    const ext = file.split('.').pop().toLowerCase();
+
+                    if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+
+                        win.document.write(`
+                            <a href="${url}" target="_blank">
+                                <img src="${url}"
+                                    style="width:250px;margin:10px 0;">
+                            </a><br>
+                        `);
+
+                    } else {
+
+                        win.document.write(`
+                            <a href="${url}" target="_blank">
+                                ${file}
+                            </a><br>
+                        `);
+                    }
                 });
             }
 

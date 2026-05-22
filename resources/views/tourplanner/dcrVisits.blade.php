@@ -221,7 +221,10 @@
                     2: 'Conveyance',
                     3: 'Tel/Fax',
                     4: 'Lodging',
-                    5: 'Sundry'
+                    5: 'Sundry',
+                    6: 'Labor Charges',
+                    7: 'Previous Day Expense',
+                    8: 'Next Day Expense'
                 };
 
                 // build the expenses section
@@ -258,6 +261,26 @@
                             <div class="col-sm-4 col-md-2">
                             <label class="form-label">Sundry</label>
                             <input type="text" class="form-control form-control-sm" value="${parseFloat(exp.sundry).toFixed(2)}" readonly>
+                            </div>
+                            <div class="col-sm-4 col-md-2">
+                            <label class="form-label">Labour Charge</label>
+                            <input type="text" class="form-control form-control-sm" value="${parseFloat(exp.labour_charge).toFixed(2)}" readonly>
+                            </div>
+                            <div class="col-sm-4 col-md-2">
+                            <label class="form-label">Prev Day Expense Date</label>
+                            <input type="text" class="form-control form-control-sm" value="${exp.prev_expense_date}" readonly>
+                            </div>
+                            <div class="col-sm-4 col-md-2">
+                            <label class="form-label">Prev Day Amount</label>
+                            <input type="text" class="form-control form-control-sm" value="${parseFloat(exp.prev_expense_amount).toFixed(2)}" readonly>
+                            </div>
+                            <div class="col-sm-4 col-md-2">
+                            <label class="form-label">Next Day Expense Date</label>
+                            <input type="text" class="form-control form-control-sm" value="${exp.next_expense_date}" readonly>
+                            </div>
+                             <div class="col-sm-4 col-md-2">
+                            <label class="form-label">Next Day Amount</label>
+                            <input type="text" class="form-control form-control-sm" value="${parseFloat(exp.next_expense_amount).toFixed(2)}" readonly>
                             </div>
                             <div class="col-sm-4 col-md-2">
                             <label class="form-label">Total</label>

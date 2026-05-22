@@ -94,7 +94,13 @@
                     <th class="text-center">Tel/Fax</th>
                     <th class="text-center">Lodging</th>
                     <th class="text-center">Sundry</th>
+                    <th class="text-center">Labour Charge</th>
+                    <th class="text-center">Previous Expense Date</th>
+                    <th class="text-center">Previous Expense Amount</th>
+                    <th class="text-center">Next Expense Date</th>
+                    <th class="text-center">Next Expense Amount</th>
                     <th class="text-center">Total Price</th>
+                    <th class="text-center">Remarks</th>
                     <th class="text-center">Attachments</th>
                     <th class="text-center">Action</th>
                     </tr>
@@ -248,7 +254,13 @@
                 { data: 'tel_fax', className: "text-center" },
                 { data: 'lodging', className: "text-center" },
                 { data: 'sundry', className: "text-center" },
+                { data: 'labour_charge', className: "text-center" },
+                { data: 'prev_expense_date', className: "text-center" },
+                { data: 'prev_expense_amount', className: "text-center" },
+                { data: 'next_expense_date', className: "text-center" },
+                { data: 'next_expense_amount', className: "text-center" },
                 { data: 'total_price', className: "text-center" },
+                { data: 'remarks', className: "text-center" },
                 // Updated Attachments column with image preview rendering
                 {
                     data: 'documents',

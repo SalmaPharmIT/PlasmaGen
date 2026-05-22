@@ -632,11 +632,13 @@ class ReportsMasterController extends Controller
         // Retrieve filter parameters from the request
         $agent_id = $request->input('collectingAgent'); // Agent ID from dropdown
         $dateRange = $request->input('dateRange'); // Date range in "YYYY-MM-DD - YYYY-MM-DD" format
+          $dcrStatus  = $request->input('dcrStatus');
 
         // Prepare the payload to submit to the external API
         $payload = [
             'agent_id'   => $agent_id,
             'dateRange' => $dateRange,
+              'dcrStatus' => $dcrStatus,
         ];
 
          // Log the data being sent

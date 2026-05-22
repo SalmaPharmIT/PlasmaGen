@@ -259,6 +259,22 @@ class ExpensesController extends Controller
             'lodging_attach.*'  => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,pdf,doc,docx,xls,xlsx,csv,txt|max:2048',
             'sundry_attach'     => 'nullable|array',
             'sundry_attach.*'   => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,pdf,doc,docx,xls,xlsx,csv,txt|max:2048',
+            'labourChargePrice' => 'nullable|numeric|min:0',
+
+            'previousExpenseDate' => 'nullable|date',
+            'previousExpenseAmount' => 'nullable|numeric|min:0',
+
+            'nextExpenseDate' => 'nullable|date',
+            'nextExpenseAmount' => 'nullable|numeric|min:0',
+
+            'labour_charge_attach' => 'nullable|array',
+            'labour_charge_attach.*' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,pdf,doc,docx,xls,xlsx,csv,txt|max:2048',
+
+            'previous_day_attach' => 'nullable|array',
+            'previous_day_attach.*' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,pdf,doc,docx,xls,xlsx,csv,txt|max:2048',
+
+            'next_day_attach' => 'nullable|array',
+            'next_day_attach.*' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,pdf,doc,docx,xls,xlsx,csv,txt|max:2048',
         ]);
 
         // Retrieve the token from the session
@@ -280,16 +296,31 @@ class ExpensesController extends Controller
             'TelFaxPrice'         => $request->input('TelFaxPrice'),
             'lodgingPrice'        => $request->input('lodgingPrice'),
             'sundryPrice'         => $request->input('sundryPrice'),
+            'labourChargePrice'    => $request->input('labourChargePrice'),
             'totalPrice'          => $request->input('totalPrice'),
             'remarks'          => $request->input('remarks'),
             'modified_by'         => auth()->id(),
             'tour_plan_id'         => $request->input('tour_plan_id'),
             'dcr_id'         => $request->input('tour_plan_id'),
             'bill_available' => $request->boolean('bill_available'),
+            'previousExpenseDate'  => $request->input('previousExpenseDate'),
+            'previousExpenseAmount'=> $request->input('previousExpenseAmount'),
+
+            'nextExpenseDate'      => $request->input('nextExpenseDate'),
+            'nextExpenseAmount'    => $request->input('nextExpenseAmount'),
         ];
 
           // Bills attachments
-        foreach (['food','conveyance','telfax','lodging','sundry'] as $type) {
+       foreach ([
+            'food',
+            'conveyance',
+            'telfax',
+            'lodging',
+            'sundry',
+            'labour_charge',
+            'previous_day',
+            'next_day'
+        ] as $type) {
             $key  = $type . '_attach';
             if ($request->hasFile($key)) {
                 $postData[$key] = [];

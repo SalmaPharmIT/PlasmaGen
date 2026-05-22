@@ -245,6 +245,11 @@
                             <th>Tel/Fax</th>
                             <th>Lodging</th>
                             <th>Sundry</th>
+                            <th>Labour Charge</th>
+                            <th>Previous Expense Date</th>
+                            <th>Previous Expense Amount</th>
+                            <th>Next Expense Date</th>
+                            <th>Next Expense Amount</th>
                             <th>Total Price</th>
                             <th>Remarks</th>
                             {{-- <th>Attachments</th> <!-- New column for attachments --> --}}
@@ -254,7 +259,10 @@
                             <th>Tel/Fax Attachments</th>
                             <th>Lodging Attachments</th>
                             <th>Sundry Attachments</th>
-                            <th>Actions</th>
+                            <th>Labour Charge Attachments</th>
+                            <th>Previous Day Attachments</th>
+                            <th>Next Day Attachments</th>
+                         
                         </tr>
                         </thead>
                         <tbody id="expensesList">
@@ -569,7 +577,10 @@
                             2: '', // Conveyance
                             3: '', // Tel/Fax
                             4: '', // Lodging
-                            5: ''  // Sundry
+                            5: '',  // Sundry
+                            6: '', // Labour Charge
+                            7: '', // Previous Day Expense
+                            8: ''  // Next Day Expense
                         };
 
 
@@ -632,19 +643,22 @@
                                     <td>${expense.convention}</td>
                                     <td>${expense.tel_fax}</td>
                                     <td>${expense.lodging}</td>
-                                    <td>${expense.sundry}</td>
+                                    <td>${expense.sundry}</td>\  <td>${expense.labour_charge ?? 0}</td>
+                                    <td>${expense.prev_expense_date ?? '-'}</td>
+                                    <td>${expense.prev_expense_amount ?? 0}</td>
+                                    <td>${expense.next_expense_date ?? '-'}</td>
+                                    <td>${expense.next_expense_amount ?? 0}</td>
                                     <td>${expense.total_price}</td>
-                                    <td>${expense.remarks}</td>
+                                    <td>${expense.remarks ?? '-'}</td>
                                     <td>${previews[1] || '-'}</td>
                                     <td>${previews[2] || '-'}</td>
                                     <td>${previews[3] || '-'}</td>
                                     <td>${previews[4] || '-'}</td>
                                     <td>${previews[5] || '-'}</td>
-                                    <td>
-                                        <button type="button" class="btn btn-danger btn-sm delete-expense" data-expense-id="${expense.id}">
-                                            <i class="bi bi-trash"></i> <!-- Trash icon for delete -->
-                                        </button>
-                                    </td>
+                                    <td>${previews[6] || '-'}</td>
+                                    <td>${previews[7] || '-'}</td>
+                                    <td>${previews[8] || '-'}</td>
+                                    
                                 </tr>
                             `;
                         });

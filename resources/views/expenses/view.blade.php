@@ -120,9 +120,37 @@
                       <input type="number" class="form-control" id="sundryPrice" name="sundryPrice" step="0.01" value="0">
                     </div>
 
-                    <!-- Total Price (Read-Only) -->
                     <div class="col-md-2">
-                      <label for="totalPrice" class="form-label">TotalPrice</label>
+                        <label for="labourChargePrice" class="form-label">Labour Charge</label>
+                        <input type="number" class="form-control" id="labourChargePrice" name="labourChargePrice" step="0.01" value="0">
+                    </div>
+
+                    <!-- Previous Day Expense -->  <!-- Next Day Expense -->
+                    <div class="row mb-12 mt-2">
+                        <div class="col-md-3">
+                            <label class="form-label">Previous Day Expense Date</label>
+                            <input type="text" class="form-control" id="previousExpenseDate" name="previousExpenseDate">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Prev. Day Amount</label>
+                            <input type="number" class="form-control" id="previousExpenseAmount" name="previousExpenseAmount" step="0.01" value="0">
+                        </div>
+
+                         <div class="col-md-3">
+                            <label class="form-label">Next Day Expense Date</label>
+                            <input type="text" class="form-control" id="nextExpenseDate" name="nextExpenseDate">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Next Day Amount</label>
+                            <input type="number" class="form-control" id="nextExpenseAmount" name="nextExpenseAmount" step="0.01" value="0">
+                        </div>
+                    </div>
+
+                     <!-- Total Price (Read-Only) -->
+                    <div class="col-md-2">
+                      <label for="totalPrice" class="form-label"><strong>TotalPrice</strong></label>
                       <input type="number" class="form-control" id="totalPrice" name="totalPrice" step="0.01" value="0" readonly>
                     </div>
 
@@ -274,6 +302,11 @@
                             <th>Tel/Fax</th>
                             <th>Lodging</th>
                             <th>Sundry</th>
+                            <th>Labour Charge</th>
+                            <th>Previous Expense Date</th>
+                            <th>Previous Expense Amount</th>
+                            <th>Next Expense Date</th>
+                            <th>Next Expense Amount</th>
                             <th>Total Price</th>
                             <th>Remarks</th>
                             {{-- <th>Attachments</th> <!-- New column for attachments --> --}}
@@ -283,6 +316,9 @@
                             <th>Tel/Fax Attachments</th>
                             <th>Lodging Attachments</th>
                             <th>Sundry Attachments</th>
+                            <th>Labour Charge Attachments</th>
+                            <th>Previous Day Attachments</th>
+                            <th>Next Day Attachments</th>
                             <th>Actions</th>
                         </tr>
                         </thead>
@@ -694,6 +730,26 @@
                             $('#date').val(event.visit_date); // Set the form date field with the visit date
                             $('#tour_plan_id').val(selectedTPId); // Set the tour plan ID field
                             $('#visitDate').val(selectedDate);
+
+                            const visitDateObj = new Date(event.visit_date);
+
+                            // Previous Date
+                            const previousDateObj = new Date(visitDateObj);
+                            previousDateObj.setDate(previousDateObj.getDate() - 1);
+
+                            // Next Date
+                            const nextDateObj = new Date(visitDateObj);
+                            nextDateObj.setDate(nextDateObj.getDate() + 1);
+
+                            function formatDate(date) {
+                                const y = date.getFullYear();
+                                const m = String(date.getMonth() + 1).padStart(2, '0');
+                                const d = String(date.getDate()).padStart(2, '0');
+                                return `${y}-${m}-${d}`;
+                            }
+
+                            $('#previousExpenseDate').val(formatDate(previousDateObj));
+                            $('#nextExpenseDate').val(formatDate(nextDateObj));
                             
                         });
                     } else {
@@ -722,6 +778,13 @@
             todayBtn: "linked"     // Display a button to select today's date
           });
 
+          $('#previousExpenseDate, #nextExpenseDate').datepicker({
+                format: 'yyyy-mm-dd',
+                todayHighlight: true,
+                autoclose: true,
+                todayBtn: "linked"
+            });
+
           // Trigger the date picker when the calendar icon is clicked
           $('#calendar-icon').on('click', function() {
             $('#date').datepicker('show');  // Show the date picker
@@ -734,13 +797,27 @@
               const telFax = parseFloat($('#TelFaxPrice').val()) || 0;
               const lodging = parseFloat($('#lodgingPrice').val()) || 0;
               const sundry = parseFloat($('#sundryPrice').val()) || 0;
+              const labourCharge = parseFloat($('#labourChargePrice').val()) || 0;
 
-              const totalPrice = food + convention + telFax + lodging + sundry;
+           //   const totalPrice = food + convention + telFax + lodging + sundry + labourCharge;
+
+            const previousExpense = parseFloat($('#previousExpenseAmount').val()) || 0;
+            const nextExpense = parseFloat($('#nextExpenseAmount').val()) || 0;
+
+            const totalPrice =
+                food +
+                convention +
+                telFax +
+                lodging +
+                sundry +
+                labourCharge +
+                previousExpense +
+                nextExpense;
               $('#totalPrice').val(totalPrice.toFixed(2)); // Set total price with 2 decimals
             }
 
             // Trigger total price calculation on change of any relevant field
-            $('#foodPrice, #conventionPrice, #TelFaxPrice, #lodgingPrice, #sundryPrice').on('input', function() {
+            $('#foodPrice, #conventionPrice, #TelFaxPrice, #lodgingPrice, #sundryPrice, #labourChargePrice, #previousExpenseAmount, #nextExpenseAmount').on('input', function() {
               updateTotalPrice(); // Update the total price when any field changes
             });
 
@@ -966,7 +1043,10 @@
                                 2: '', // Conveyance
                                 3: '', // Tel/Fax
                                 4: '', // Lodging
-                                5: ''  // Sundry
+                                5: '',  // Sundry
+                                6: '', // Labour Charge
+                                7: '', // Previous Day Expense
+                                8: ''  // Next Day Expense
                             };
 
 
@@ -1024,19 +1104,27 @@
                                   <tr>
                                       <td>${serialNumber++}</td> <!-- Serial number for each row -->
                                       <td>${expense.date}</td>
-                                      <td>${expense.description}</td>
+                                      <td>${expense.description ?? '-'}</td>
                                       <td>${expense.food}</td>
                                       <td>${expense.convention}</td>
                                       <td>${expense.tel_fax}</td>
                                       <td>${expense.lodging}</td>
                                       <td>${expense.sundry}</td>
+                                      <td>${expense.labour_charge ?? 0}</td>
+                                      <td>${expense.prev_expense_date ?? '-'}</td>
+                                      <td>${expense.prev_expense_amount ?? 0}</td>
+                                      <td>${expense.next_expense_date ?? '-'}</td>
+                                      <td>${expense.next_expense_amount ?? 0}</td>
                                       <td>${expense.total_price}</td>
-                                      <td>${expense.remarks}</td>
+                                      <td>${expense.remarks ?? '-'}</td>
                                       <td>${previews[1] || '-'}</td>
                                       <td>${previews[2] || '-'}</td>
                                         <td>${previews[3] || '-'}</td>
                                         <td>${previews[4] || '-'}</td>
                                         <td>${previews[5] || '-'}</td>
+                                        <td>${previews[6] || '-'}</td>
+                                        <td>${previews[7] || '-'}</td>
+                                        <td>${previews[8] || '-'}</td>
                                        <td>
                                           <button type="button" class="btn btn-danger btn-sm delete-expense" data-expense-id="${expense.id}">
                                               <i class="bi bi-trash"></i> <!-- Trash icon for delete -->
@@ -1115,6 +1203,9 @@ $(function(){
     { id:3, label:'Tel/Fax',    name:'telfax_attach[]' },
     { id:4, label:'Lodging',    name:'lodging_attach[]' },
     { id:5, label:'Sundry',     name:'sundry_attach[]' },
+    { id:6, label:'Labour Charge',        name:'labour_charge_attach[]' },
+    { id:7, label:'Previous Day Expense', name:'previous_day_attach[]' },
+    { id:8, label:'Next Day Expense',     name:'next_day_attach[]' },
   ];
 
   // Show/hide billsContainer
